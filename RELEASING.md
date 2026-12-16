@@ -1,10 +1,11 @@
 # Release Process
 
-The **Segment-MoEngage** integration is released through its own [`cd.yml`](.github/workflows/cd.yml)
-GitHub Actions workflow, which runs on the shared MoEngage release pipeline. Trigger it with the
-`gh` CLI; if `gh` is not authenticated, run `gh auth login` first. If the workflow fails with a
-permission error, share the exact command with **@msoumya-engg-sdk** or **@umangmoe** to run it
-manually.
+The **Segment-MoEngage** integration is released through the **Segment Swift Release** workflow
+([`segment-swift-release.yml`](https://github.com/moengage/sdk-automation-scripts/blob/master/.github/workflows/segment-swift-release.yml))
+in the private `moengage/sdk-automation-scripts` repository, which checks this repository out and
+runs the shared MoEngage release pipeline. Trigger it with the `gh` CLI; if `gh` is not
+authenticated, run `gh auth login` first. If the workflow fails with a permission error, share the
+exact command with **@msoumya-engg-sdk** or **@umangmoe** to run it manually.
 
 > **You do not need to edit the release date or version manually** in [CHANGELOG.md](CHANGELOG.md) or
 > [package.json](package.json). The pipeline replaces the unreleased placeholder header with the
@@ -29,9 +30,9 @@ Do these before triggering the release:
 ## Trigger the release
 
 ```bash
-gh workflow run cd.yml \
-  --repo moengage/MoEngage-Segment-Swift \
-  --ref development \
+gh workflow run segment-swift-release.yml \
+  --repo moengage/sdk-automation-scripts \
+  --ref master \
   -f ticket="MOEN-XXXXX" \
   -f note="<RELEASE_NOTE_URL>" \
   -f sdk-version="<MIN_NATIVE_SDK_VERSION_OR_OMIT>"
@@ -44,8 +45,8 @@ gh workflow run cd.yml \
 ## Monitor
 
 ```bash
-gh run list  --repo moengage/MoEngage-Segment-Swift --workflow cd.yml --limit 1
-gh run watch <RUN_ID> --repo moengage/MoEngage-Segment-Swift
+gh run list  --repo moengage/sdk-automation-scripts --workflow segment-swift-release.yml --limit 1
+gh run watch <RUN_ID> --repo moengage/sdk-automation-scripts
 ```
 
 ## Verify
